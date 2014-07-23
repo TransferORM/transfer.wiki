@@ -1,6 +1,6 @@
-# Migrate Configuration to Transfer 1.3
+# Migrating to Transfer 1.3
 
-Unless you were previously running the pluggable_cache branch from the RIAForge subversion repo, you will need to make some minor changes to your configuration to use Transfer 1.3+ from GitHub.  Otherwise, you will see an error like:
+Unless you were previously running the pluggable_cache branch from the RIAForge subversion repo, you will probably need to make some minor changes to your configuration to use Transfer 1.3+ from GitHub.  Otherwise, you will see an error like:
 
     The XML Provided in 'C:/webroot/sitename/config/transfer.xml' is not valid against its XML Schema:
     [Error] :5:34: cvc-complex-type.2.4.a: Invalid content was found starting with element 'maxobjects'. 
