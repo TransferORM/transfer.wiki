@@ -18,13 +18,8 @@ Getting started with Transfer is relatively straight forward, and there are a lo
 
 <p><a href="Overview" id="w">Overview</a>
 </p>
-<p><a href="Developer_Requirements" id="w">Developer Requirements</a>
-</p>
-<p><a href="Supported_Systems" id="w">Supported Systems</a>
-</p>
 <p><a href="Installation_and_Updating" id="w">Installation and Updating</a>
 </p>
-<a id="Development_Guides" name="Development_Guides"></a>
 
 ### Development Guides
 
