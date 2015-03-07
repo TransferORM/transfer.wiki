@@ -18,7 +18,6 @@
 </p> 
 <p>For instance, if you have an object definition in your transfer configuration file that looks like this:
 </p>
-<p><code /></p>
 <pre>
 &#60;object name=&#34;Subscriber&#34; table=&#34;tblSubscriber&#34;&#62;
     &#60;id name=&#34;subscriberId&#34; type=&#34;UUID&#34; generate=&#34;true&#34; /&#62;
@@ -29,7 +28,6 @@
 
 <p>Then to create a new instance of a Subscriber, you&#39;d simply call a method on the TransferFactory, passing in the <i>name</i> attribute of the object as defined above, like this:
 </p>
-<p><code /></p>
 <pre>
 newSubscriber = getTransfer().new(&#34;Subscriber&#34;);
 </pre>
@@ -46,14 +44,12 @@ newSubscriber = getTransfer().new(&#34;Subscriber&#34;);
 <a id="Custom_Code" name="Custom_Code"></a><h3>Custom Code</h3>
 <p><i>And if that ain&#39;t enough</i>, and you need to add custom methods to a TransferObject, you can do so in 2 ways. Either you can use the function tag in the transfer configuration file OR you can use a <i>decorator</i>, which you can specify in the transfer configuration file like so:
 </p>
-<p><code /></p>
 <pre>
 &#60;object name=&#34;Subscriber&#34; table=&#34;tblSubscriber&#34; decorator=&#34;path.to.SubscriberDecorator&#34;&#62;
 </pre>
 
 <p>Any method added to the SubscriberDecorator in this case becomes available to Subscriber. So if for instance you needed a method that returned the full name of a Subscriber, you could add this to your SubscriberDecorator: 
 </p>
-<p><code /></p>
 <pre>
 &#60;cffunction name=&#34;getFullName&#34;&#62;
     &#60;cfreturn getfirstName() & &#34; &#34; & getlastName() /&#62;
@@ -62,7 +58,6 @@ newSubscriber = getTransfer().new(&#34;Subscriber&#34;);
 
 <p>And call it like so
 </p>
-<p><code /></p>
 <pre>
 fullName = Subscriber.getFullName();
 </pre>
@@ -73,21 +68,18 @@ fullName = Subscriber.getFullName();
 </p>
 <p>To get an existing Subscriber from the database and populate the Subscriber TransferObject:
 </p>
-<p><code /></p>
 <pre>
 Subscriber = getTransfer().get(&#34;Subscriber&#34;, subscriberId); 
 </pre>
 
 <p>To persist a TransferObject, all you need to do is pass your TransferObject to the TransferFactory, like this:
 </p>
-<p><code /></p>
 <pre>
 getTransfer().save(Subscriber);
 </pre>
 
 <p>To delete a Subscriber from the database, 
 </p>
-<p><code /></p>
 <pre>
 getTransfer().delete(Subscriber); 
 </pre>
@@ -96,7 +88,6 @@ getTransfer().delete(Subscriber);
 
 <p>If that weren&#39;t enough, Transfer also generates list queries for you. There are a variety <a href="Persisting_and_Retrieving_Objects" id="w">list methods</a>, but as an example, to get a list of Subscribers ordered by date, you&#39;d simply call the list method on the TransferFactory like so:
 </p>
-<p><code /></p>
 <pre>
 getTransfer().list(&#34;Subscriber&#34;, &#34;dateSubscribed&#34;); 
 </pre>
@@ -105,7 +96,6 @@ getTransfer().list(&#34;Subscriber&#34;, &#34;dateSubscribed&#34;);
 
 <p>Transfer also provides, <i>believe it or not</i>, an extensive, highly configurable <a href="Managing_the_Cache" id="w">caching system</a> that stores TransferObjects in memory so you don&#39;t have to fetch them from the database each time you need them. You can configure the cache to your heart&#39;s content within the objectCache section of the transfer configuration file. For example, this setting would cache Subscriber objects for the duration of a session:
 </p>
-<p><code /></p>
 <pre>
 &#60;cache class=&#34;Subscriber&#34;&#62;
    &#60;scope type=&#34;session&#34;/&#62;
@@ -122,7 +112,6 @@ getTransfer().list(&#34;Subscriber&#34;, &#34;dateSubscribed&#34;);
 </p>
 <p>This can be used to clear query caches when data has been changed.  For example, to clear the ColdFusion query cache after an update, I would write this sort of method on my an Observer of the Transfer Events:
 </p>
-<p><code /></p>
 <pre>
 &#60;cffunction name=&#34;actionAfterUpdateTransferEvent&#34; hint=&#34;Actions a Delete transfer Event&#34; access=&#34;public&#34; returntype=&#34;void&#34; output=&#34;false&#34;&#62;
     &#60;cfargument name=&#34;event&#34; hint=&#34;The event object&#34; type=&#34;transfer.com.events.TransferEvent&#34; required=&#34;Yes&#34;&#62;
@@ -138,7 +127,6 @@ getTransfer().list(&#34;Subscriber&#34;, &#34;dateSubscribed&#34;);
 </p>
 <p>For example,  if we wanted to perform a query to list all Posts in my Blog System, with their Author, and all the Categories they belonged to, ordered by the post date we would write this is TQL:
 </p>
-<p><code /></p>
 <pre>
 &#60;cfsavecontent variable=&#34;tql&#34;&#62;
     from
@@ -152,7 +140,6 @@ getTransfer().list(&#34;Subscriber&#34;, &#34;dateSubscribed&#34;);
 
 <p>And then we would create a Transfer Query Object by passing the TQL to transfer.createQuery(), and then create the actual query we need by passing the Transfer Query Object to transfer.listByQuery(), as in the example below.
 </p>
-<p><code /></p>
 <pre>
 &#60;cfscript&#62;
     query = transfer.createQuery(tql);
