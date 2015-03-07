@@ -69,8 +69,3 @@ Getting started with Transfer is relatively straight forward, and there are a lo
 </p>
 <p><a class="externallink" href="/web/20130323063602/http://docs.transfer-orm.com/html/transferapi/" rel="nofollow" title="http://docs.transfer-orm.com/html/transferapi/">Transfer CFC API</a>
 </p>
-<p><a class="externallink" href="/web/20130323063602/http://docs.transfer-orm.com/html/objectcacheapi/" rel="nofollow" title="http://docs.transfer-orm.com/html/objectcacheapi/">ObjectCache Java API</a>
-</p>
-
-
-
