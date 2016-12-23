@@ -6,7 +6,7 @@
 <ol>
 
 
-<li><a class="externallink" href="/web/20120330152152/http://www.transfer-orm.com/?action=transfer.download" rel="nofollow" title="http://www.transfer-orm.com/?action=transfer.download">Download Transfer.</a> </li>
+<li><a class="externallink" href="https://github.com/TransferORM/transfer/archive/master.zip" rel="nofollow" title="https://github.com/TransferORM/transfer/archive/master.zip">Download Transfer.</a> </li>
 
 <li>Either place the directory &#39;/transfer/&#39; in the webroot of your server, or create a mapping called &#39;/transfer&#39; to the &#39;/transfer/&#39; folder. </li>
 
